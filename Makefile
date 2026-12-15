@@ -1,14 +1,22 @@
-CXX := clang++
-CXXFLAGS := -std=c++17 -Wall -Wextra -Wpedantic
+# Make predefines CC as "cc", so "CC ?= clang" would have no effect.
+ifeq ($(origin CC),default)
+CC := clang
+endif
 
-TINYXML_DIR := $(shell brew --prefix tinyxml2)
-CPPFLAGS := -I"$(TINYXML_DIR)/include"
-LDFLAGS := -L"$(TINYXML_DIR)/lib"
-LDLIBS := -ltinyxml2
+CFLAGS := -std=c11 -Wall -Wextra -Wpedantic -g
 
-gps-analyzer: main.cpp
-	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< $(LDFLAGS) $(LDLIBS) -o $@
+TARGET := gps-validator
 
-.PHONY: run
-run: gps-analyzer
-	./gps-analyzer run.gpx
+.PHONY: all run clean
+
+all: $(TARGET)
+
+$(TARGET): main.c
+	$(CC) $(CFLAGS) $< -o $@
+
+run: $(TARGET)
+	./$(TARGET)
+
+# macOS clang writes debug symbols to a separate .dSYM bundle.
+clean:
+	rm -rf $(TARGET) $(TARGET).dSYM
