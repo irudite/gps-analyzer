@@ -14,6 +14,12 @@ Implemented:
 - `GpsSample` struct representing one GPS sample
 - Printing a single hard-coded sample
 
+In progress:
+
+- NMEA 0183 GGA parser (`nmea.h`, `nmea.c`): the interface and tests exist, but
+  the functions are stubs, so `make test` currently fails. The parser is not
+  yet connected to `gps-validator`.
+
 Planned (not yet implemented):
 
 - Reading samples from a CSV file
@@ -47,6 +53,7 @@ dependencies.
 ```sh
 make          # build gps-validator
 make run      # build if needed, then run
+make test     # build and run the NMEA tests with ASan and UBSan
 make clean    # remove build output
 ```
 

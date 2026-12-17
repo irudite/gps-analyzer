@@ -1,3 +1,5 @@
 gps-validator
 gps-validator.dSYM/
 *.gpx
+test-nmea
+test-nmea.dSYM/
